@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>예비 AI/Data 엔지니어 포트폴리오</title>
+    <style>
+        /* CSS3 스타일링 (외부 라이브러리 없음) */
+        :root {
+            --primary-color: #0c4da2; /* 삼성 블루와 유사한 색상 */
+            --secondary-color: #00a99d; /* AI센터 강조 색상 */
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+        }
+
+        /* 내비게이션 바 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 5%;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 공통 섹션 스타일 */
+        section {
+            padding: 100px 5% 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        h2.section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        /* 홈 섹션 */
+        #home {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            text-align: center;
+            align-items: center;
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #222;
+        }
+
+        #home h1 span {
+            color: var(--primary-color);
+        }
+
+        #home p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: #555;
+        }
+
+        /* 어바웃 섹션 */
+        .about-content {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        .skills-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .skill-badge {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            font-weight: bold;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        /* 프로젝트 섹션 (카드 레이아웃) */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-body p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+            #home h1 {
+                font-size: 2.5rem;
+            }
+            nav ul {
+                display: none; /* 모바일에서는 간소화를 위해 숨김 처리 (또는 햄버거 메뉴 구현 가능) */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="logo">DevPortfolio.</a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>데이터와 인프라로<br><span>반도체의 미래를 그립니다</span></h1>
+        <p>금오공과대학교 컴퓨터공학과 2학년 조경훈입니다. 삼성전자 DS부문 AI센터의 Autonomous Factory 구축에 기여하는 Data/Infra 엔지니어를 꿈꿉니다.</p>
+        <a href="#projects" style="display: inline-block; padding: 10px 25px; background: var(--primary-color); color: white; text-decoration: none; border-radius: 25px; font-weight: bold; transition: background 0.3s;">프로젝트 보기</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me & Skills</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><strong>"기본기(CS)와 수학적 사고를 바탕으로 데이터를 다룹니다."</strong></p>
+                <p>소프트웨어 시스템의 성능은 탄탄한 자료구조와 데이터베이스 설계에서 시작된다고 믿습니다. Java를 활용해 해시맵(HashMap), 이진 탐색 트리(BST) 등 핵심 데이터 구조를 직접 구현하며 최적화 역량을 길렀습니다.</p>
+                <p>또한, 복잡한 데이터를 다루기 위해 선형대수학 지식을 학습하고, SQLD를 준비하며 관계형 데이터베이스(RDBMS)의 DDL/DML 및 스키마 설계 역량을 다지고 있습니다. 반도체 FAB의 대규모 데이터를 안정적으로 처리하는 파이프라인 설계에 기여하고 싶습니다.</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-badge">Java / Python</div>
+                <div class="skill-badge">Data Structures</div>
+                <div class="skill-badge">SQL / RDBMS</div>
+                <div class="skill-badge">Linear Algebra</div>
+                <div class="skill-badge">OS / Linux 기초</div>
+                <div class="skill-badge">Git / GitHub</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Academic & Personal Projects</h2>
+        <div class="projects-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>반도체 공정 데이터 모의 시뮬레이터</h3>
+                </div>
+                <div class="card-body">
+                    <p>Java 기반으로 가상의 설비 센서 데이터를 생성하고, 이를 커스텀 자료구조(HashMap, BST)를 활용해 실시간으로 검색 및 분류하는 시스템을 구현했습니다. 대용량 데이터 처리 시 탐색 시간(Time Complexity)을 최적화하는 데 집중했습니다.</p>
+                    <div class="tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Data Structures</span>
+                        <span class="tag">Algorithm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>제조 설비 관리를 위한 DB 스키마 설계</h3>
+                </div>
+                <div class="card-body">
+                    <p>SQLD 시험 준비와 병행하여 진행한 프로젝트로, 복잡한 설비 간의 관계를 Primary Key와 Foreign Key 제약조건을 활용해 정규화된 테이블 구조로 설계했습니다. 효율적인 데이터 조회를 위한 다중 JOIN 및 서브쿼리를 작성했습니다.</p>
+                    <div class="tags">
+                        <span class="tag">SQL</span>
+                        <span class="tag">Database Design</span>
+                        <span class="tag">Data Modeling</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>선형대수학 기반 차원 축소 시각화 툴</h3>
+                </div>
+                <div class="card-body">
+                    <p>다차원 데이터의 특징을 추출하는 원리를 이해하기 위해, 직교 투영 및 행렬 연산 등 선형대수학 개념을 Python(Numpy)으로 직접 구현해 보았습니다. AI/ML 모델링을 위한 데이터 전처리 과정을 수학적으로 이해하는 계기가 되었습니다.</p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Linear Algebra</span>
+                        <span class="tag">Data Processing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026. 예비 개발자 조경훈 (금오공과대학교 컴퓨터공학과). All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #888;">본 포트폴리오는 삼성전자 DS부문 AI센터 지원을 위한 가상 프로젝트입니다.</p>
+    </footer>
+
+    <script>
+        // Vanilla JavaScript 구현
+        
+        // 1. 스크롤 시 내비게이션 바에 그림자 효과 추가
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // 2. 프로젝트 카드 스크롤 애니메이션 (Intersection Observer 활용)
+        const cards = document.querySelectorAll('.card');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                // 부드럽게 나타나는 효과
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+                observer.unobserve(entry.target);
+            });
+        }, observerOptions);
+
+        cards.forEach(card => {
+            // 초기 상태 숨김 처리
+            card.style.opacity = "0";
+            card.style.transform = "translateY(50px)";
+            card.style.transition = "opacity 0.6s ease-out, transform 0.6s ease-out";
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
